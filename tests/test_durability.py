@@ -1,4 +1,8 @@
-import json, os, subprocess, sys, pathlib
+import json
+import os
+import subprocess
+import sys
+import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -8,9 +12,23 @@ def run(cmd, db, ledger, thread="t1", crash_at=None, **extra):
     env.pop("CRASH_AT", None)
     if crash_at:
         env["CRASH_AT"] = crash_at
-    p = subprocess.run([sys.executable, "-m", "agent.run", cmd, "--db", str(db), "--thread", thread,
-                        *sum(([f"--{k}", str(v)] for k, v in extra.items()), [])],
-                       env=env, cwd=ROOT, capture_output=True, text=True)
+    p = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "agent.run",
+            cmd,
+            "--db",
+            str(db),
+            "--thread",
+            thread,
+            *sum(([f"--{k}", str(v)] for k, v in extra.items()), []),
+        ],
+        env=env,
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
     return p
 
 

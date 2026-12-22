@@ -1,4 +1,5 @@
 """CLI used by tests and humans.  python -m agent.run start|resume --db x --thread t"""
+
 import argparse
 import json
 
@@ -18,14 +19,21 @@ def main() -> None:
     graph, conn = build_graph(a.db)
     cfg = {"configurable": {"thread_id": a.thread}}
     if a.cmd == "start":
-        out = graph.invoke(initial_state(a.goal), cfg)
+        graph.invoke(initial_state(a.goal), cfg)
     elif a.cmd == "resume":
-        out = graph.invoke(None, cfg)  # continue from last checkpoint
+        graph.invoke(None, cfg)  # continue from last checkpoint
     else:
-        out = graph.invoke(Command(resume=a.approve == "true"), cfg)
+        graph.invoke(Command(resume=a.approve == "true"), cfg)
     snap = graph.get_state(cfg)
-    print(json.dumps({"next": list(snap.next), "status": snap.values.get("status"),
-                      "attempt": snap.values.get("attempt")}))
+    print(
+        json.dumps(
+            {
+                "next": list(snap.next),
+                "status": snap.values.get("status"),
+                "attempt": snap.values.get("attempt"),
+            }
+        )
+    )
     conn.close()
 
 

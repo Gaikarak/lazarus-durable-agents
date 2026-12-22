@@ -7,6 +7,7 @@ Design rules:
 * Side effects are recorded in an append-only ledger (see `effects.py`) so tests
   can prove no completed node ran twice after a resume.
 """
+
 from __future__ import annotations
 
 import operator
@@ -76,7 +77,13 @@ def build_graph(db_path: str):
     conn = connect(db_path, check_same_thread=False)
     saver = SqliteSaver(conn)
     g = StateGraph(AgentState)
-    for name, fn in [("plan", plan), ("act", act), ("evaluate", evaluate), ("approval", approval), ("finish", finish)]:
+    for name, fn in [
+        ("plan", plan),
+        ("act", act),
+        ("evaluate", evaluate),
+        ("approval", approval),
+        ("finish", finish),
+    ]:
         g.add_node(name, fn)
     g.add_edge(START, "plan")
     g.add_edge("plan", "act")
@@ -88,5 +95,13 @@ def build_graph(db_path: str):
 
 
 def initial_state(goal: str, max_attempts: int = 5) -> AgentState:
-    return {"goal": goal, "plan": [], "attempt": 0, "max_attempts": max_attempts,
-            "results": [], "score": 0.0, "approved": False, "status": "new"}
+    return {
+        "goal": goal,
+        "plan": [],
+        "attempt": 0,
+        "max_attempts": max_attempts,
+        "results": [],
+        "score": 0.0,
+        "approved": False,
+        "status": "new",
+    }

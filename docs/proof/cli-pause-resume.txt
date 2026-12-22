@@ -1,0 +1,15 @@
+# Durable pause and resume across separate OS processes (real run, SQLite checkpointer)
+# each command below is a new python process; the only shared state is the checkpoint database
+
+$ python -m agent.run start --db run.db --thread t1 --goal "refund order 42"
+{"next": ["approval"], "status": "evaluated", "attempt": 3}
+
+# process has exited; the run is paused at the approval node. Resuming with a fresh process, deciding yes:
+$ python -m agent.run decide --db run.db --thread t1 --approve true
+{"next": [], "status": "approved", "attempt": 3}
+
+# a second run, rejected by the human:
+$ python -m agent.run start --db run.db --thread t2 --goal "delete account 7"
+{"next": ["approval"], "status": "evaluated", "attempt": 3}
+$ python -m agent.run decide --db run.db --thread t2 --approve false
+{"next": [], "status": "rejected", "attempt": 3}

@@ -1,0 +1,18 @@
+# Recorded local test run
+# repo:     01-durable-state-machine-agent (working tree on top of commit 7b953a8)
+# date:     2026-12-22T05:29Z
+# python:   3.13.2 Windows 11
+# command:  python -m pytest -v 
+# the CI workflow re-runs this on every push (Python 3.11 and 3.12); see the badge in the README
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Python313\python.exe
+configfile: pytest.ini
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 5 items
+tests/test_durability.py::test_happy_path_loops_then_pauses_for_approval PASSED [ 20%]
+tests/test_durability.py::test_pause_survives_process_exit_and_resumes_days_later PASSED [ 40%]
+tests/test_durability.py::test_hard_crash_mid_run_resumes_at_exact_node PASSED [ 60%]
+tests/test_temporal.py::test_three_day_pause_then_approve PASSED         [ 80%]
+tests/test_temporal.py::test_silence_fails_closed PASSED                 [100%]
+============================= 5 passed in 31.90s ==============================

@@ -1,7 +1,6 @@
 import uuid
 from datetime import timedelta
 
-import pytest
 from temporalio.testing import WorkflowEnvironment
 from temporalio.worker import Worker
 
@@ -9,10 +8,16 @@ from agent.temporal_wf import DurableAgentWorkflow, RunInput, apply_decision, ru
 
 
 async def _run(env, tmp_path, signal, hours):
-    async with Worker(env.client, task_queue="q", workflows=[DurableAgentWorkflow],
-                      activities=[run_until_pause, apply_decision]):
+    async with Worker(
+        env.client,
+        task_queue="q",
+        workflows=[DurableAgentWorkflow],
+        activities=[run_until_pause, apply_decision],
+    ):
         inp = RunInput("g", str(tmp_path / "s.db"), uuid.uuid4().hex, hours)
-        h = await env.client.start_workflow(DurableAgentWorkflow.run, inp, id=uuid.uuid4().hex, task_queue="q")
+        h = await env.client.start_workflow(
+            DurableAgentWorkflow.run, inp, id=uuid.uuid4().hex, task_queue="q"
+        )
         await env.sleep(timedelta(days=3))  # the 3-day pause, instantly
         if signal is not None:
             await h.signal(DurableAgentWorkflow.decide, signal)
