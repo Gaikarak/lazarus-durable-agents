@@ -71,6 +71,12 @@ def finish(state: AgentState) -> dict:
     return {"status": final}
 
 
+# LangGraph >= 0.6 persists checkpoints asynchronously by default ("async"): the checkpoint for step N is written while
+# step N+1 already runs, so a hard kill can lose it and the resumed run repeats a completed node. A durable agent needs
+# every finished step on disk before the next one starts. Pass this to every invoke()/stream() call.
+DURABILITY = "sync"
+
+
 def build_graph(db_path: str):
     from sqlite3 import connect
 

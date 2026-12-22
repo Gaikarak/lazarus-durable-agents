@@ -5,7 +5,7 @@ import json
 
 from langgraph.types import Command
 
-from .graph import build_graph, initial_state
+from .graph import DURABILITY, build_graph, initial_state
 
 
 def main() -> None:
@@ -19,11 +19,11 @@ def main() -> None:
     graph, conn = build_graph(a.db)
     cfg = {"configurable": {"thread_id": a.thread}}
     if a.cmd == "start":
-        graph.invoke(initial_state(a.goal), cfg)
+        graph.invoke(initial_state(a.goal), cfg, durability=DURABILITY)
     elif a.cmd == "resume":
-        graph.invoke(None, cfg)  # continue from last checkpoint
+        graph.invoke(None, cfg, durability=DURABILITY)  # continue from last checkpoint
     else:
-        graph.invoke(Command(resume=a.approve == "true"), cfg)
+        graph.invoke(Command(resume=a.approve == "true"), cfg, durability=DURABILITY)
     snap = graph.get_state(cfg)
     print(
         json.dumps(

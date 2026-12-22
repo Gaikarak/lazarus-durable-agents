@@ -1,5 +1,5 @@
 # Recorded local test run
-# repo:     01-durable-state-machine-agent (working tree on top of commit 7b953a8)
+# repo:     01-durable-state-machine-agent (working tree on top of commit bd10258)
 # date:     2026-12-22T05:29Z
 # python:   3.13.2 Windows 11
 # command:  python -m pytest -v 
