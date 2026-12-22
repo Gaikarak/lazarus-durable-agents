@@ -1,5 +1,5 @@
 langgraph>=0.2
 langgraph-checkpoint-sqlite
-temporalio>=1.7
+temporalio>=1.38.0
 pytest
 pytest-asyncio
