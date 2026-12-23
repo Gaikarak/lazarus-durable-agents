@@ -52,3 +52,4 @@ pip install -r requirements.txt && python -m pytest -q
 - [Pause, process exit and resume across separate OS processes](docs/proof/cli-pause-resume.txt): the run stops at the approval node, a new process decides, and the status moves to `approved` (and to `rejected` for the second run).
 - **Found by CI, fixed:** the first CI run failed `test_hard_crash_mid_run_resumes_at_exact_node` on current LangGraph. Since 0.6 the default `durability="async"` writes the checkpoint for step N while step N+1 is already running, so a hard kill lost it and the resumed run repeated a finished node. Every `invoke` now passes `durability="sync"` (`agent.graph.DURABILITY`), which is what the crash test pins. It passed locally before the fix only because of timing.
 
+<a href="https://github.com/Gaikarak"><img src="https://raw.githubusercontent.com/Gaikarak/relapse/main/docs/images/signature.svg" alt="Designed and developed by Ak" width="260"></a>
